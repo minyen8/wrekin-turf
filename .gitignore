@@ -1,0 +1,14 @@
+node_modules/
+
+# Production database lives on Render's persistent disk — not in git
+# The server creates db/data.json automatically on first boot if missing
+db/data.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp

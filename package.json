@@ -1,0 +1,13 @@
+{
+  "name": "wrekin-turf",
+  "version": "1.0.0",
+  "description": "Wrekin Turf — Premium homegrown turf from Shropshire",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

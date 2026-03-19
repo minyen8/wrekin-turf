@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wrekin Turf — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- ===== Login Screen ===== -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">W</div>
+      <h1>Admin Panel</h1>
+      <p class="text-muted">Wrekin Turf &mdash; Greenacres Farm</p>
+      <form class="login-form" id="loginForm">
+        <input type="text"     id="loginUser" placeholder="Username" autocomplete="username" required>
+        <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password" required>
+        <button type="submit" class="btn btn--primary">Sign In</button>
+      </form>
+      <p id="loginError" class="login-error mt-2" hidden>Invalid credentials. Please try again.</p>
+    </div>
+  </div>
+
+  <!-- ===== Dashboard ===== -->
+  <div id="dashboard" class="dashboard" hidden>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__logo">W</div>
+        <div class="sidebar__brand-text">
+          <div class="sidebar__brand-title">Wrekin Turf</div>
+          <div class="sidebar__brand-sub">Admin Dashboard</div>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a class="sidebar__link active" data-tab="overview">
+          <span class="nav-icon">&#9632;</span> Overview
+        </a>
+        <a class="sidebar__link" data-tab="pricing">
+          <span class="nav-icon">&#128176;</span> Pricing
+        </a>
+        <a class="sidebar__link" data-tab="content">
+          <span class="nav-icon">&#9998;</span> Content
+        </a>
+        <a class="sidebar__link" data-tab="reviews">
+          <span class="nav-icon">&#9733;</span> Reviews
+        </a>
+        <a class="sidebar__link" data-tab="orders">
+          <span class="nav-icon">&#128230;</span> Orders
+        </a>
+        <a class="sidebar__link" data-tab="settings">
+          <span class="nav-icon">&#9881;</span> Settings
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="sidebar__user">
+          <div class="sidebar__user-avatar" id="userAvatar">AD</div>
+          <span id="userLabel">admin</span>
+        </div>
+        <button class="sidebar__logout" id="logoutBtn">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+      <!-- ─── Overview Tab ─── -->
+      <div id="tab-overview" class="admin-tab">
+        <div class="admin-topbar">
+          <div>
+            <h2>Overview</h2>
+            <p class="text-muted" id="overviewDate"></p>
+          </div>
+          <a href="/" target="_blank" class="btn btn--ghost btn--sm">&#8599; View Site</a>
+        </div>
+        <div class="admin-content">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-card__icon">&#128230;</div>
+              <div class="stat-card__value" id="statTotalOrders">—</div>
+              <div class="stat-card__label">Total Orders</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__icon">&#9889;</div>
+              <div class="stat-card__value" id="statNewOrders">—</div>
+              <div class="stat-card__label">New Orders</div>
+              <span class="stat-card__badge stat-card__badge--amber" id="statNewBadge" hidden>Needs attention</span>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__icon">&#128176;</div>
+              <div class="stat-card__value" id="statRevenue">—</div>
+              <div class="stat-card__label">Total Revenue</div>
+              <span class="stat-card__badge stat-card__badge--green">All time</span>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__icon">&#9733;</div>
+              <div class="stat-card__value" id="statReviews">—</div>
+              <div class="stat-card__label">Reviews</div>
+              <span class="stat-card__badge stat-card__badge--green">4.9 &#9733; Google</span>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card__header">
+              <h3>Recent Orders</h3>
+              <button class="btn btn--ghost btn--sm" onclick="switchTab('orders')">View All</button>
+            </div>
+            <div class="admin-card__body" style="padding: 0;">
+              <div id="recentOrdersTable"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Pricing Tab ─── -->
+      <div id="tab-pricing" class="admin-tab" hidden>
+        <div class="admin-topbar">
+          <div><h2>Pricing</h2><p class="text-muted">Update product prices. Changes take effect immediately on the live calculator.</p></div>
+        </div>
+        <div class="admin-content">
+          <div class="admin-card">
+            <div class="admin-card__header"><h3>Product Pricing</h3></div>
+            <div class="admin-card__body">
+              <form id="pricingForm">
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label>Turf Price (per m²)</label>
+                    <div class="price-prefix-wrap">
+                      <input type="number" name="turfPrice" step="0.01" min="0.01" placeholder="4.50" required>
+                    </div>
+                    <span class="form-hint">Price per roll (1m²). Currently shown live in the calculator.</span>
+                  </div>
+                  <div class="form-field">
+                    <label>Topsoil Price (per m³)</label>
+                    <div class="price-prefix-wrap">
+                      <input type="number" name="topsoilPrice" step="0.01" min="0.01" placeholder="45.00" required>
+                    </div>
+                    <span class="form-hint">Screened topsoil for ground preparation.</span>
+                  </div>
+                  <div class="form-field">
+                    <label>Fertilizer Price (per bag)</label>
+                    <div class="price-prefix-wrap">
+                      <input type="number" name="fertPrice" step="0.01" min="0.01" placeholder="18.99" required>
+                    </div>
+                    <span class="form-hint">10kg pre-turf fertilizer bags.</span>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn--primary">Save Pricing</button>
+                  <span class="form-hint" id="pricingSaved" hidden class="text-success">&#10003; Saved successfully</span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Content Tab ─── -->
+      <div id="tab-content" class="admin-tab" hidden>
+        <div class="admin-topbar">
+          <div><h2>Site Content</h2><p class="text-muted">Edit hero copy, contact details and opening hours.</p></div>
+        </div>
+        <div class="admin-content">
+          <div class="admin-card">
+            <div class="admin-card__header"><h3>Hero Section</h3></div>
+            <div class="admin-card__body">
+              <form id="contentForm">
+                <div class="form-grid form-grid--single">
+                  <div class="form-field">
+                    <label>Hero Title</label>
+                    <input type="text" name="heroTitle" placeholder="Freshly Harvested. Homegrown. Delivered.">
+                    <span class="form-hint">Supports basic HTML like &lt;em&gt; and &lt;br&gt;.</span>
+                  </div>
+                  <div class="form-field">
+                    <label>Hero Subtitle</label>
+                    <textarea name="heroSubtitle" rows="2" placeholder="Premium Grade A turf..."></textarea>
+                  </div>
+                </div>
+                <div class="form-grid mt-3">
+                  <div class="form-field">
+                    <label>Phone Number</label>
+                    <input type="text" name="phone" placeholder="01952 123 456">
+                  </div>
+                  <div class="form-field">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="info@wrekinturf.co.uk">
+                  </div>
+                  <div class="form-field">
+                    <label>Address</label>
+                    <input type="text" name="address" placeholder="Greenacres Farm, Wrekin...">
+                  </div>
+                  <div class="form-field">
+                    <label>Opening Hours</label>
+                    <input type="text" name="hours" placeholder="Mon – Sat: 7:00am – 5:00pm">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn--primary">Save Content</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Reviews Tab ─── -->
+      <div id="tab-reviews" class="admin-tab" hidden>
+        <div class="admin-topbar">
+          <div><h2>Reviews</h2><p class="text-muted">Manage testimonials shown in the scrolling marquee.</p></div>
+          <button class="btn btn--primary btn--sm" id="addReviewBtn">+ Add Review</button>
+        </div>
+        <div class="admin-content">
+          <div class="admin-card">
+            <div class="admin-card__body" style="padding: 0.5rem 1.5rem;" id="reviewsList">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Orders Tab ─── -->
+      <div id="tab-orders" class="admin-tab" hidden>
+        <div class="admin-topbar">
+          <div><h2>Orders</h2><p class="text-muted">All cart submissions and enquiries.</p></div>
+          <div class="filter-bar" id="orderFilters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="new">New</button>
+            <button class="filter-btn" data-filter="confirmed">Confirmed</button>
+            <button class="filter-btn" data-filter="delivered">Delivered</button>
+            <button class="filter-btn" data-filter="cancelled">Cancelled</button>
+          </div>
+        </div>
+        <div class="admin-content">
+          <div class="admin-card">
+            <div class="admin-table-wrap">
+              <div id="ordersList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Settings Tab ─── -->
+      <div id="tab-settings" class="admin-tab" hidden>
+        <div class="admin-topbar">
+          <div><h2>Settings</h2><p class="text-muted">Account and security settings.</p></div>
+        </div>
+        <div class="admin-content">
+          <div class="admin-card">
+            <div class="admin-card__header"><h3>Change Password</h3></div>
+            <div class="admin-card__body">
+              <form id="passwordForm" style="max-width: 420px;">
+                <div class="form-grid form-grid--single">
+                  <div class="form-field">
+                    <label>Current Password</label>
+                    <input type="password" id="currentPass" placeholder="Current password" required>
+                  </div>
+                  <div class="form-field">
+                    <label>New Password</label>
+                    <input type="password" id="newPass" placeholder="Min. 8 characters" minlength="8" required>
+                  </div>
+                  <div class="form-field">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="confirmPass" placeholder="Repeat new password" required>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn--primary">Change Password</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== Review Modal ===== -->
+  <div class="modal-overlay" id="reviewModal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="reviewModalTitle">Add Review</h3>
+        <button class="modal__close" id="reviewModalClose">&times;</button>
+      </div>
+      <form id="reviewForm">
+        <input type="hidden" id="reviewId">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Name</label>
+            <input type="text" id="reviewName" placeholder="Sarah M." required>
+          </div>
+          <div class="form-field">
+            <label>Location</label>
+            <input type="text" id="reviewLocation" placeholder="Telford">
+          </div>
+          <div class="form-field">
+            <label>Avatar Initials</label>
+            <input type="text" id="reviewAvatar" placeholder="SM" maxlength="3">
+          </div>
+          <div class="form-field">
+            <label>Rating</label>
+            <select id="reviewRating">
+              <option value="5">&#9733;&#9733;&#9733;&#9733;&#9733; 5 Stars</option>
+              <option value="4">&#9733;&#9733;&#9733;&#9733; 4 Stars</option>
+              <option value="3">&#9733;&#9733;&#9733; 3 Stars</option>
+            </select>
+          </div>
+          <div class="form-field" style="grid-column: 1/-1;">
+            <label>Review Text</label>
+            <textarea id="reviewText" rows="3" placeholder="Write the review..." required></textarea>
+          </div>
+          <div class="form-field">
+            <label>Date</label>
+            <input type="date" id="reviewDate">
+          </div>
+          <div class="form-field">
+            <label>Visible on Site</label>
+            <select id="reviewVisible">
+              <option value="true">&#10003; Visible</option>
+              <option value="false">&#8213; Hidden</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary" id="reviewSubmitBtn">Add Review</button>
+          <button type="button" class="btn btn--ghost" id="reviewCancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Order Detail Modal ===== -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3>Order Details</h3>
+        <button class="modal__close" id="orderModalClose">&times;</button>
+      </div>
+      <div id="orderModalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

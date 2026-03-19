@@ -1,0 +1,20 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Deploy at: https://dashboard.render.com/blueprints
+
+services:
+  - type: web
+    name: wrekin-turf
+    env: node
+    plan: starter          # $7/mo — always-on + persistent disk support
+    buildCommand: "echo 'No build step required'"
+    startCommand: "node server.js"
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /var/data/data.json
+    disk:
+      name: wrekin-db
+      mountPath: /var/data
+      sizeGB: 1

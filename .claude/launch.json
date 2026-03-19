@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Wrekin Turf API + Site",
+      "runtimeExecutable": "C:\\Users\\mmmin\\node-portable\\node-v22.16.0-win-x64\\node.exe",
+      "runtimeArgs": ["C:\\TempClaude\\wrekin-turf\\server.js"],
+      "port": 3000
+    }
+  ]
+}
