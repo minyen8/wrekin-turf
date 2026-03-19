@@ -11,7 +11,7 @@ const PORT    = process.env.PORT || 3000;
 const ROOT    = __dirname;
 // On Render: DB_PATH points to the persistent disk (/var/data/data.json)
 // Locally:   falls back to ./db/data.json
-const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'db', 'data.json');
+const DB_PATH = '/tmp/data.json';
 const SESSION_TTL = 8 * 60 * 60 * 1000; // 8 hours
 
 const DEFAULT_PASS = 'wrekin2026';
